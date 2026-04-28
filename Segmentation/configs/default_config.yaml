@@ -1,0 +1,94 @@
+# 细胞器分割系统默认配置文件
+
+preprocessing:
+  denoising:
+    method: gaussian
+    gaussian_sigma: 1.0
+    bilateral_d: 9
+    bilateral_sigma_color: 75
+    bilateral_sigma_space: 75
+    median_kernel_size: 3
+  enhancement:
+    method: clahe
+    clahe_clip_limit: 2.0
+    clahe_tile_grid_size: [8, 8]
+    gamma: 1.0
+
+segmentation:
+  discrete:
+    strategy_type: discrete
+    primary_method: cellpose
+    fallback_method: log
+    parameters:
+      cellpose_model_type: cyto
+      cellpose_diameter: 30
+      min_foreground_pixels_for_cellpose: 32
+      min_objects_count_for_cellpose: 8
+      min_mask_coverage_ratio_for_cellpose: 0.0005
+      log_sigma_min: 1
+      log_sigma_max: 16
+      log_num_sigma: 10
+      threshold_method: otsu
+  
+  continuous:
+    strategy_type: continuous
+    primary_method: unet
+    parameters:
+      unet_model_path: null
+      threshold: 0.5
+      skeleton_method: zhang
+  
+  clustered:
+    strategy_type: clustered
+    primary_method: threshold
+    fallback_method: unet
+    parameters:
+      threshold_method: otsu
+      morphology_kernel_size: 5
+      unet_model_path: null
+  
+  variable:
+    strategy_type: variable
+    primary_method: adaptive
+    parameters:
+      fragmentation_threshold: 0.5
+      discrete_params:
+        cellpose_diameter: 20
+      continuous_params:
+        threshold: 0.3
+
+postprocessing:
+  morphology:
+    opening_kernel_size: 3
+    closing_kernel_size: 3
+    iterations: 1
+  connected_components:
+    connectivity: 8
+    min_size: 10
+  size_filter:
+    min_area: 10
+    max_area: 10000
+
+metrics:
+  basic_metrics:
+    calculate_area: true
+    calculate_perimeter: true
+    calculate_diameter: true
+  topology_metrics:
+    calculate_skeleton: true
+    calculate_branches: true
+    calculate_network_density: true
+  shape_metrics:
+    calculate_compactness: true
+    calculate_fragmentation_index: true
+    calculate_position_preference: true
+
+visualization:
+  overlay:
+    alpha: 0.5
+    colormap: viridis
+    show_labels: true
+  plotting:
+    figure_size: [10, 8]
+    dpi: 300
+    save_format: png

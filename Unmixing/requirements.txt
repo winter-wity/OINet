@@ -1,0 +1,7 @@
+torch>=1.9.0
+torchvision>=0.10.0
+torchaudio>=0.9.0
+numpy>=1.19.0
+matplotlib>=3.3.0
+aicsimageio>=4.0.0
+pillow>=8.0.0

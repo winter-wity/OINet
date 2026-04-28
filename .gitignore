@@ -1,0 +1,9 @@
+__pycache__/
+*.pth
+*.pt
+*.tif
+*.tiff
+*.xlsx
+*.csv
+*.czi
+Dateset/
